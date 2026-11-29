@@ -1,6 +1,6 @@
 cask "voxi" do
-  version "0.1.0"
-  sha256 "e715cfaa840c196d6ec215361406902b740a365830e125b5e1074ab39948289b"
+  version "0.1.1"
+  sha256 "15bc424925dfde3556f6b0cf9e1139482a5ed5c99d14807e8a4c42652def5cdc"
 
   url "https://github.com/ruck-syu/Voxi/releases/download/v#{version}/Voxi_#{version}_universal.dmg"
   name "Voxi"
