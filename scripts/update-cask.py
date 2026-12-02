@@ -3,6 +3,7 @@
 
 import hashlib
 import json
+import os
 import re
 import urllib.request
 from pathlib import Path
@@ -11,13 +12,18 @@ API_URL = "https://api.github.com/repos/ruck-syu/Voxi/releases/latest"
 USER_AGENT = "ruck-syu-homebrew-tap"
 
 
-def fetch(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+def fetch(url: str, authenticated: bool = False) -> bytes:
+    headers = {"User-Agent": USER_AGENT}
+    token = os.environ.get("GITHUB_TOKEN")
+    if authenticated and token:
+        headers["Authorization"] = f"Bearer {token}"
+        headers["Accept"] = "application/vnd.github+json"
+    request = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(request, timeout=60) as response:
         return response.read()
 
 
-release = json.loads(fetch(API_URL))
+release = json.loads(fetch(API_URL, authenticated=True))
 tag = release["tag_name"]
 version = tag.removeprefix("v")
 asset_name = f"Voxi_{version}_universal.dmg"
